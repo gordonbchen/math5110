@@ -1,0 +1,123 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.8in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45em}
+\raggedbottom
+
+\newcounter{problem}
+\newcommand{\problem}[1]{%
+  \par\addvspace{0.8em}%
+  \refstepcounter{problem}%
+  \noindent\textbf{\theproblem.\ #1}\par\nopagebreak
+}
+
+\begin{document}
+\begin{center}
+  {\Large\bfseries Office Hours 10/8}
+\end{center}
+
+\problem{Convergence of a sum of monotone sequences}
+Let $(x_n)$, $(y_n)$, and $(z_n)$ be real sequences satisfying
+\[
+  x_n=y_n+z_n \qquad\text{for every }n\in\mathbb N.
+\]
+Suppose $(y_n)$ is increasing (not strictly) and $(z_n)$ is decreasing.
+Must $(x_n)$ converge in the extended real line
+$\overline{\mathbb R}=\mathbb R\cup\{-\infty,+\infty\}$?
+Prove the assertion or give a counterexample.
+
+\problem{Decomposition into monotone sequences}
+Let $(x_n)$ be an arbitrary real sequence. Do there always exist real
+sequences $(y_n)$ and $(z_n)$ such that $(y_n)$ is increasing (not strictly),
+$(z_n)$ is decreasing, and
+\[
+  x_n=y_n+z_n \qquad\text{for every }n\in\mathbb N?
+\]
+If so, give a construction and prove that it works. Otherwise, give a counterexample.
+
+\problem{A supremum from two convergent sequences}
+Let $E\subseteq\mathbb R$, let $x_n\in E$ for every $n\in\mathbb N$, and
+let each $y_n$ be an upper bound for $E$. Suppose
+\[
+  x_n\to x \qquad\text{and}\qquad y_n\to x.
+\]
+Using the definition of the supremum, prove that $x=\sup E$.
+
+\problem{Suprema of intersections and unions}
+Let $A,B\subseteq\mathbb R$ be nonempty and bounded above, and suppose
+$A\cap B\ne\varnothing$. Prove that
+\[
+  \sup(A\cap B)\le\sup A\le\sup(A\cup B).
+\]
+
+\problem{The limit superior of a sum}
+Let $(x_n)$ and $(y_n)$ be bounded real sequences. Prove that
+\[
+  \limsup(x_n+y_n)\le\limsup x_n+\limsup y_n.
+\]
+Show by example that strict inequality can occur.
+
+\problem{Completeness of the integers}
+Equip $\mathbb Z$ with the usual metric $d(m,n)=|m-n|$.
+Prove that $(\mathbb Z,d)$ is complete.
+
+\problem{Two recursively defined sequences}
+Define $x_0=2\sqrt{3}$ and $y_0=3$. For every integer $n\ge1$, define
+\[
+  x_n=\frac{2x_{n-1}y_{n-1}}{x_{n-1}+y_{n-1}},
+  \qquad y_n=\sqrt{x_ny_{n-1}}.
+\]
+Prove that $(x_n)$ and $(y_n)$ converge to the same limit, and determine that limit.
+
+\problem{Diagonal enumeration of countably many sequences}
+Let $(M,d)$ be a metric space. For each $i\in\mathbb N$, let
+\[
+  x^{(i)}=(x_{i,1},x_{i,2},x_{i,3},\ldots)
+\]
+be a sequence in $M$, and let $X_i$ be its subsequential limit set.
+
+Enumerate all entries of this array by successive diagonals:
+\[
+  (z_k)=(x_{1,1},x_{2,1},x_{1,2},x_{3,1},x_{2,2},x_{1,3},\ldots).
+\]
+More precisely, use the Cantor pairing bijection
+$c:\mathbb N\times\mathbb N\to\mathbb N$ given by
+\[
+  c(i,j)=\frac{(i+j-2)(i+j-1)}{2}+j,
+  \qquad z_{c(i,j)}=x_{i,j}.
+\]
+Let $Z$ be the subsequential limit set of $(z_k)$.
+How is $Z$ related to the sets $X_i$? In particular, determine whether
+\[
+  Z=\bigcup_{i=1}^{\infty}X_i
+\]
+must hold. Prove any inclusion that always holds, and give a counterexample
+to any claimed equality that fails.
+
+\problem{Shuffling two sequences}
+Let $(x_n)$ and $(y_n)$ be sequences in a metric space $(M,d)$, and let
+$X$ and $Y$ be their respective subsequential limit sets.
+
+Partition $\mathbb N$ into two disjoint infinite sets $A$ and $B$. Let
+\[
+  \phi:A\to\mathbb N \qquad\text{and}\qquad \psi:B\to\mathbb N
+\]
+be strictly increasing bijections. Define the shuffled sequence by
+\[
+  z_n=\begin{cases}
+    x_{\phi(n)},&\text{if }n\in A,\\
+    y_{\psi(n)},&\text{if }n\in B.
+  \end{cases}
+\]
+Thus the shuffle includes every term of each original sequence exactly once
+and preserves the order within each sequence.
+
+Let $Z$ be the subsequential limit set of $(z_n)$. Is it always true that
+\[
+  Z=X\cup Y?
+\]
+Prove the equality or give a counterexample.
+\end{document}
