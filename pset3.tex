@@ -1,0 +1,361 @@
+\documentclass[12 pt]{exam}
+\usepackage[margin=0.75in]{geometry}
+\usepackage{amsmath,amssymb,color,amsthm}
+\usepackage{enumerate,graphicx,multicol}
+\usepackage{wrapfig}
+\usepackage{pgf,tikz, subcaption, hyperref}
+\usetikzlibrary{arrows}
+
+\printanswers
+
+\newtheorem{claim}{Claim}
+\newtheorem{lemma}{Lemma}
+
+\pagestyle{head}                       % This causes the exam to only have headers, no footers.
+%\runningheadrule                     % This causes the headings to have an underline.
+
+%\firstpageheader{Name:\enspace\hbox to 4.5in{\hrulefill}
+%  Section:\enspace\hbox to 1.2in{\hrulefill}}{}{}
+%\extraheadheight{.25in}
+
+\begin{document}
+\hrule
+\begin{center}
+  \huge{Math 5110 Problem Set 3}
+\end{center}
+\hrule
+\vskip .2in
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\indic}{\text{\rmfamily\bfseries 1}}
+
+\begin{questions}
+
+\question Suppose $g$ is increasing and differentiable with Riemann integrable derivative on
+    $[a,b]$ and $f$ is continuous on $[g(a),g(b)]$.
+    Show
+\[
+    \int_{g(a)}^{g(b)} f(x)\,dx = \int_a^b f(g(x))g'(x)\,dx
+\]
+
+\begin{solution}
+
+\end{solution}
+
+\question Suppose $g$ is increasing and differentiable with Riemann integrable derivative on
+    $[a,b]$ and $f$ is Riemann integrable on $[g(a),g(b)]$.
+    Show
+\[
+    \int_{g(a)}^{g(b)} f(x)\,dx = \int_a^b f(g(x))g'(x)\,dx
+\]
+(Hint: it might be slightly easier to first do the case where $g$ is strictly increasing.)
+
+\begin{solution}
+
+\end{solution}
+
+\question Show $f(x)=x^n$ is Riemann integrable and compute its integral on $[a,b]$ directly
+    from the definition of integrability (i.e. using upper and lower sums).
+    (Hint: this is easy if $n=0$; you may find it easier for $n=1$ or $n=2$ than for general
+    $n$.)
+
+\begin{solution}
+
+\end{solution}
+
+\question If $f$ is integrable on $[a,b]$ show for any $c\in\R$ that $f(x-c)$ is integrable on
+    $[a+c,b+c]$ and
+\[
+    \int_a^b f(x)\,dx = \int_{a+c}^{b+c} f(x-c)\,dx
+\]
+
+\begin{solution}
+
+\end{solution}
+
+\question Show that if $f$ is bounded on $[a,b]$ and continuous on $(a,b]$ then $f$ is
+    integrable on $[a,b]$.
+
+\begin{solution}
+
+\end{solution}
+
+\question Suppose $f$ is integrable on $[a,b]$ and that $g=f$ except at a countable set of
+    points $\{x_1,x_2,\ldots\}$ such that the subsequential limit set of $\{x_j\}$ is finite.
+    If $g$ is bounded show $g$ is integrable and
+\[
+    \int_a^b g(x)\,dx = \int_a^b f(x)\,dx
+\]
+(Hint: it may be easier to first do the case where $x_j\to x$ (i.e. there is one limit point).)
+
+\begin{solution}
+
+\end{solution}
+
+\question If $f$ and $g$ are Riemann integrable on $[a,b]$ show that so is $fg$.
+
+\begin{solution}
+
+\end{solution}
+
+\question Let $\mathcal{F}$ be the set of functions $f\colon\R\to\R$ such that $f(0)=0$ and
+    $|f(x)-f(y)|\le |x-y|$ for all $x,y\in\R$.
+    Let $\{f_j\}_{j=1}^{\infty}\subset\mathcal{F}$ be a sequence of these functions.
+\begin{parts}
+\part Show that $\{f_j\}$ has a subsequence that converges uniformly on $[-1,1]$.
+    Is the limit function $f\colon[-1,1]\to\R$ Lipschitz?
+
+\begin{solution}
+
+\end{solution}
+
+\part Show that $\{f_j\}$ has a subsequence that converges pointwise on $\R$ to a continuous
+    function $f$.
+
+\begin{solution}
+
+\end{solution}
+
+\end{parts}
+
+\question Show that an equicontinuous family of pointwise bounded real-valued functions on a
+    compact space $(X,d)$ is uniformly bounded.
+    Also show that the assumption of compactness is needed.
+
+\begin{solution}
+
+\end{solution}
+
+\question Suppose $f_n\colon K\to\R$ is a sequence of continuous functions, where $(K,d)$ is a
+    compact metric space.
+    Prove that $f_n\to f$ uniformly if and only if at every $x\in K$ and for every sequence
+    $x_n\to x$ we have $f_n(x_n)\to f(x)$.
+    Give an example showing that compactness of $K$ is needed in order to conclude the uniform
+    convergence from the hypothesis on sequences.
+
+\begin{solution}
+
+\end{solution}
+
+\question Give an example of a sequence of continuous functions $f_j\colon[0,1)\to\R$ so that
+    $f_j$ has a pointwise limit $f\colon[0,1)\to\R$ but $\lim_{x\to 1^-}f(x)$ does not exist.
+
+\begin{solution}
+
+\end{solution}
+
+\question Give an example of a sequence of continuous functions $f_j\colon[0,1]\to\R$ so that
+    $f_j(x)$ converges to $0$ for every $x\in[0,1]$ but $\int_0^1 f_j(x)\,dx\to 1$.
+
+\begin{solution}
+
+\end{solution}
+
+\question Consider the sequence of functions $f_n(x)=\left(1+\frac{x}{n}\right)^n$.
+\begin{parts}
+\part Prove that $\{f_n\colon n\in\mathbb{N}\}$ is uniformly bounded on any interval $[-M,M]$.
+    (Hint: use the binomial theorem.)
+
+\begin{solution}
+
+\end{solution}
+
+\part Prove that $\{f_n\colon n\in\mathbb{N}\}$ is equicontinuous on any interval $[-M,M]$.
+
+\begin{solution}
+
+\end{solution}
+
+\part Use the preceding to prove there is a function $f$ so $f'(x)=f(x)$ and $f(0)=1$.
+
+\begin{solution}
+
+\end{solution}
+
+\end{parts}
+
+\question Suppose $f,f_j\colon\R\to\R$ are Riemann integrable on every bounded interval in $\R$
+    and define both $F_j(x)=\int_0^x f_j(t)\,dt$ and $F(x)=\int_0^x f(t)\,dt$.
+    Note that this defines $F(x),F_j(x)$ for every $x\in\R$ because either $[x,0]$ or $[0,x]$ is
+    a bounded interval, so $F,F_j\colon\R\to\R$.
+\begin{parts}
+\part If $f_j\to f$ uniformly on every compact subset of $\R$, show that $F_j(x)\to F(x)$
+    uniformly on compact subsets and pointwise on $\R$.
+
+\begin{solution}
+
+\end{solution}
+
+\part If $f_j\to f$ uniformly on $\R$, can you conclude $F_j\to F$ uniformly on $\R$?
+
+\begin{solution}
+
+\end{solution}
+
+\end{parts}
+
+\question We call a function $s\colon\R\to\R$ a step function if there is a finite collection of
+    pairwise disjoint intervals $[a_j,b_j)$ and numbers $c_j$ such that
+    $s=\sum_{j=1}^n c_j\indic_{[a_j,b_j)}$, where $\indic_{[a_j,b_j)}$ is the function that is
+    $1$ on $[a_j,b_j)$ and $0$ everywhere else.
+    Prove the following about step functions.
+\begin{parts}
+\part If $f\colon\R\to\R$ is continuous and $K$ is compact then there is a sequence
+    $s_k\colon\R\to\R$ of step functions such that $s_k\to f$ uniformly on $K$.
+    (Hint: this may be intuitively more apparent if you first consider the case $K$ a closed
+    bounded interval.)
+
+\begin{solution}
+
+\end{solution}
+
+\part If $f$ is the uniform limit of step functions $s_k$ on an interval $[a,b]$ then $f$ is
+    Riemann integrable on $[a,b]$.
+
+\begin{solution}
+
+\end{solution}
+
+\part If $f\colon\R\to\R$ is continuous with $f(0)=0$ and $K$ is compact then there is a
+    sequence $s_k\colon\R\to\R$ of step functions such that $S_k(x)=\int_0^x s_k(t)\,dt$
+    converges uniformly to $f$ on $K$.
+
+\begin{solution}
+
+\end{solution}
+
+\end{parts}
+
+\question Suppose $f\colon[0,1]\times[-1,1]\to\R$ is continuous and $|f(x,y)|\le 1$ for all
+    $x,y\in[0,1]\times[-1,1]$.
+    Fix $n$ and divide $(0,1]$ into $n$ disjoint intervals of length $\frac{1}{n}$, so these are
+    just $I_{n,i}=(\frac{i-1}{n},\frac{i}{n}]$ for $1\le i\le n$.
+    Now define a step function $s_n(x)$ that is constant on each $I_{n,i}$ and a continuous
+    function $t_n(x)$ on $[0,1]$ by putting $s_n(0)=t_n(0)=0$ and
+\begin{align*}
+    s_n(x) &= t_n\left(\frac{i-1}{n}\right) \text{ if } x\in I_{n,i},\\
+    t_n(x) &= t_n\left(\frac{i-1}{n}\right) + \int_{\frac{i-1}{n}}^x f(y,s_n(y))\,dy
+    \quad \text{if } x\in I_{n,i}.
+\end{align*}
+
+(This definition takes a little unpacking.
+Notice that $t_n(0)=0$ makes $s_n(x)=0$ on $I_{n,1}$, which then means $s_n(y)$ is defined in
+the integral that is used to define $t_n(x)$ for $x\in I_{n,1}$.
+This means that we have a $t_n(\frac{1}{n})$ value to define $s_n$ on $I_{n,2}$ that can then be
+used to define $t_n$ on $I_{n,2}$, and so forth inductively.
+You also need to verify that $f(y,s_n(y))$ is Riemann integrable.)
+
+Prove the following
+\begin{parts}
+\part $t_n$ is continuous and both $|s_n(x)|\le 1$ and $|t_n(x)|\le 1$.
+
+\begin{solution}
+
+\end{solution}
+
+\part $\left|t_n(x)-t_n(\frac{i-1}{n})\right|\le\frac{1}{n}$ for $x\in I_{n,i}$
+
+\begin{solution}
+
+\end{solution}
+
+\part $|t_n(x)-s_n(x)|\le\frac{1}{n}$ on $[0,1]$.
+
+\begin{solution}
+
+\end{solution}
+
+\part $|t_n(x)-t_n(y)|\le |x-y|$ for all $x,y\in[0,1]$.
+
+\begin{solution}
+
+\end{solution}
+
+\part There is a uniformly convergent subsequence $t_{n_j}$ with limit a continuous function
+    $t\colon[0,1]\to[-1,1]$.
+
+\begin{solution}
+
+\end{solution}
+
+\part Also $s_{n_j}\to t$ uniformly
+
+\begin{solution}
+
+\end{solution}
+
+\part $f(x,s_{n_j}(x))$ converges uniformly to $f(x,t(x))$
+
+\begin{solution}
+
+\end{solution}
+
+\part $t(x)=\int_0^x f(y,t(y))\,dy$
+
+\begin{solution}
+
+\end{solution}
+
+\part $t$ is differentiable and satisfies $\frac{dt}{dx}=f(x,t(x))$ with $t(0)=0$.
+
+\begin{solution}
+
+\end{solution}
+
+\end{parts}
+
+This proves a version of the Peano theorem on existence of solutions of ODE.
+If you are feeling ambitious you might also try to prove that if $f(x,y)$ is Lipschitz in $y$
+then the solution is unique.
+Uniqueness is not true in general.
+
+\question Suppose $f$ is the uniform limit on $[a,b]$ of a sequence of polynomials $p_n$, all of
+    which have degree at most $N$.
+    Prove that $f$ is a polynomial of degree at most $N$.
+
+\begin{solution}
+
+\end{solution}
+
+\question Suppose $f$ is continuous on $[a,b]$ and $\int_a^b x^n f(x)\,dx=0$ for all
+    $n=0,1,2,3,\ldots$.
+    Show that $f$ is the zero function.
+
+\begin{solution}
+
+\end{solution}
+
+\question Use a proof of the Weierstrass theorem to show that if $f$ is continuous and $f\ge 0$
+    on $[a,b]$ then there is a sequence of polynomials $p_n\to f$ uniformly on $[a,b]$ such that
+    $p_n\ge 0$ on $[a,b]$ for every $n$.
+
+\begin{solution}
+
+\end{solution}
+
+\question Use a proof of the Weierstrass theorem to show that if $f$ is continuous on $[a,b]$
+    and $f(c)=0$ for some $c\in[a,b]$ then there is a sequence of polynomials $p_n\to f$
+    uniformly on $[a,b]$ such that $p_n(c)=0$ on $[a,b]$ for every $n$.
+    Is the analogous result true if $f$ vanishes at $k$ different points in $[a,b]$?
+
+\begin{solution}
+
+\end{solution}
+
+\question Show that a continuous function on $[a,b]$ can be uniformly approximated by
+    polynomials of the form $p_n(x^3)$, where each $p_n$ is a polynomial.
+
+\begin{solution}
+
+\end{solution}
+
+\question Suppose $f\colon[a,b]\to\R$ has continuous derivative on $[a,b]$.
+    Show there is a sequence of polynomials $p_n$ so that $p_n$ converges uniformly to $f$ and
+    also $p_n'$ converges uniformly to $f'$.
+
+\begin{solution}
+
+\end{solution}
+
+\end{questions}
+\end{document}
