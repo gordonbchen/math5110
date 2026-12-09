@@ -18,6 +18,11 @@
 %  Section:\enspace\hbox to 1.2in{\hrulefill}}{}{}
 %\extraheadheight{.25in}
 
+\newcommand{\eps}{\epsilon}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\calF}{\mathcal{F}}
+\newcommand{\indic}{\text{\rmfamily\bfseries 1}}
+
 \begin{document}
 \hrule
 \begin{center}
@@ -25,9 +30,6 @@
 \end{center}
 \hrule
 \vskip .2in
-
-\newcommand{\R}{\mathbb{R}}
-\newcommand{\indic}{\text{\rmfamily\bfseries 1}}
 
 \begin{questions}
 
@@ -37,10 +39,25 @@
 \[
     \int_{g(a)}^{g(b)} f(x)\,dx = \int_a^b f(g(x))g'(x)\,dx
 \]
-
 \begin{solution}
+  $f$ continuous so integrable. By FTC 1, $F(x) = \int_{g(a)}^x f(t) dt$ is differentiable on
+  $[g(a), g(b)]$ and has derivative $F'(x) = f(x)$.
 
+  Consider the function $F \circ g$, with the derivative
+  $(F \circ g)'(x) = F'(g(x))g'(x) = f(g(x)) g'(x)$.
+
+  By 7, $f(g(x)) g'(x)$ is the product of
+  $f(g(x))$ (integrable b/c cont compose integrable is integrable)
+  and $g'(x)$ (integrable) so integrable.
+
+  Then we can use FTC 2,
+  \begin{align*}
+    F(g(b)) - F(g(a)) &= \int_a^b f(g(x)) g'(x) dx \\
+    \int_{g(a)}^{g(b)} f(x) dx - \int_{g(a)}^{g(a)} f(x) dx &= \int_a^b f(g(x)) g'(x) dx \\
+    \int_{g(a)}^{g(b)} f(x) dx &= \int_a^b f(g(x)) g'(x) dx.
+  \end{align*}
 \end{solution}
+
 
 \question Suppose $g$ is increasing and differentiable with Riemann integrable derivative on
     $[a,b]$ and $f$ is Riemann integrable on $[g(a),g(b)]$.
@@ -49,36 +66,65 @@
     \int_{g(a)}^{g(b)} f(x)\,dx = \int_a^b f(g(x))g'(x)\,dx
 \]
 (Hint: it might be slightly easier to first do the case where $g$ is strictly increasing.)
-
 \begin{solution}
 
 \end{solution}
+
 
 \question Show $f(x)=x^n$ is Riemann integrable and compute its integral on $[a,b]$ directly
     from the definition of integrability (i.e. using upper and lower sums).
     (Hint: this is easy if $n=0$; you may find it easier for $n=1$ or $n=2$ than for general
     $n$.)
-
 \begin{solution}
 
 \end{solution}
+
 
 \question If $f$ is integrable on $[a,b]$ show for any $c\in\R$ that $f(x-c)$ is integrable on
     $[a+c,b+c]$ and
 \[
     \int_a^b f(x)\,dx = \int_{a+c}^{b+c} f(x-c)\,dx
 \]
-
 \begin{solution}
+  Let $g(x) = f(x-c)$. Let $\eps > 0$.
 
+  $f$ integrable so exists $P$ such that
+  $U(f, P) - L(f, P) = \sum_i (M_i - m_i) (x_i - x_{i-1}) < \eps$,
+  where $M_i = \sup_{x \in [x_i, x_{i-1}]} f(x)$
+  and $m_i = M_i = \inf_{x \in [x_i, x_{i-1}]} f(x)$.
+
+  See that
+  \begin{align*}
+    \sup_{x \in [x_i+c, x_{i-1}+c]} g(x) &= \sup_{x \in [x_i+c, x_{i-1}+c]} f(x-c) = M_i \\
+    \inf_{x \in [x_i+c, x_{i-1}+c]} g(x) &= \inf_{x \in [x_i+c, x_{i-1}+c]} f(x-c) = m_i
+  \end{align*}
+  since this is a sup and inf over the same sets.
+
+  Letting $P' = \{x_i + c : x_i \in P\}$ we get
+  $U(g, P') - L(g, P') = U(f, P) - L(f, P) < \eps$.
 \end{solution}
+
 
 \question Show that if $f$ is bounded on $[a,b]$ and continuous on $(a,b]$ then $f$ is
     integrable on $[a,b]$.
-
 \begin{solution}
+  Let $\eps > 0$.
+  $f$ bounded, so let $|f| \le M$ on $[a, b]$.
 
+  $f$ in continuous on $(a, b]$, so integrable on $(a, b]$, integrable on $[a + \eps/4M, b]$,
+  so there exists a $P_0$ partitioning $[a+\eps/4M, b]$ such that
+  $U(f, P_0) - L(f, P_0) < \eps/2$.
+
+  Let $P = P_0 \cup \{a\}$. Then
+  \begin{align*}
+    U(f, P) - L(f, P) &= \sum_{i=1}^n (M_i - m_i) (x_i - x_{i-1}) \\
+                      &= (M_0 - m_i) (a+\eps/4M - a) + \sum_{i=2}^n (M_i - m_i)(x_i - x_{i-1}) \\
+                      &\le 2M(\eps/4M) + U(f, P_0) - L(f, P_0) \\
+                      &< \eps/2 + \eps/2\\
+                      &= \eps.
+  \end{align*}
 \end{solution}
+
 
 \question Suppose $f$ is integrable on $[a,b]$ and that $g=f$ except at a countable set of
     points $\{x_1,x_2,\ldots\}$ such that the subsequential limit set of $\{x_j\}$ is finite.
@@ -87,44 +133,151 @@
     \int_a^b g(x)\,dx = \int_a^b f(x)\,dx
 \]
 (Hint: it may be easier to first do the case where $x_j\to x$ (i.e. there is one limit point).)
-
 \begin{solution}
+  \begin{lemma}
+    $f$ integrable on $[a, b]$ and $g = f$ except at a single pt $y \in [a, b]$.
+    If $g$ is bounded show $g$ is integrable and $\int_a^b g(x)\,dx = \int_a^b f(x)\,dx$.
 
+    \begin{proof}
+      $g$ bounded, so let $|g| \le M_g$ on $[a, b]$. $f$ integrable implies bounded, so let
+      $|f| \le M_f$ on $[a, b]$, and both $|f|, |g| \le M = \max(M_g, M_f)$ on $[a, b]$.
+
+      $f$ integrable so take $P$ such that $U(f, P) - L(f, P) < \eps/2$.
+
+      Let $\delta = \eps/8M$ and let $P' = P \cup \{y+\delta, y-\delta\}$.
+      Then the contribution from $g$ at $y$ is at most
+      $(\sup g - \inf g)(2 \delta) \le  2M(2 \delta) = \eps/2$.
+
+      Then $U(g, P') - L(g, P') < \eps/2 + \eps/2 = \eps$.
+
+      Furthermore,
+      $$L(f, P) - \eps/4 \le L(f, P) - M(2 \delta) \le L(g, P') \le
+        U(g, P') \le U(f, P) + M(2 \delta) \le U(f, P) + \eps/4$$
+      so $|\int_a^b f - \int_a^b g| \le U(f, P) + \eps/4 - (L(f, P) - \eps/4) < \eps$ for arbitrary
+      $\eps$ so $\int_a^b f \,dx = \int_a^b g \,dx$.
+    \end{proof}
+  \end{lemma}
+
+  Inducting on a single point difference, we can get $\int_a^b g(x)\,dx = \int_a^b f(x)\,dx$
+  when $g=f$ but at finitely many points.
+
+  \begin{lemma}
+    $f$ integrable on $[a, b]$ and $g = f$ except on a countable set $\{y_j\}$ where $y_j \to y$.
+    If $g$ is bounded show $g$ is integrable and $\int_a^b g(x)\,dx = \int_a^b f(x)\,dx$.
+
+    \begin{proof}
+      Let $\delta = \eps/8M$. There are finitely many points outside $B(y, \delta)$,
+      so we know that $g$ differing from $f$ at those finitely many points, $g'$ is integrable
+      and has $\int_a^b g'(x)\,dx = \int_a^b f(x)\,dx$.
+
+      Then see that the contribution from considering the differences in $B(y, \delta)$ after
+      adding $y-\delta, y+\delta$ is less than $2\delta (2M) = \eps/2$.
+      Exactly as in the proof of differing at a single point, take a partition of $g'$ so that
+      $U(g', P) - L(g', P) < \eps/2$ and then see that $g$ is integrable after adding that interval
+      with the same value.
+    \end{proof}
+  \end{lemma}
+
+  Then for disagreements on a countable set with finitely many subsequential limit points,
+  just induct on the number of limit points you have to cover.
 \end{solution}
+
 
 \question If $f$ and $g$ are Riemann integrable on $[a,b]$ show that so is $fg$.
-
 \begin{solution}
+  Let $\eps > 0$.
+  $f, g$ are integrable so bounded, let $|f| < M_f$ and $|g| < M_g$ on $[a, b]$.
+  \begin{align*}
+    |f(x) g(x) - f(y) g(y)| &= |f(x) (g(x) - g(y)) + g(y) (f(x) - f(y))| \\
+                            &\le |f(x)| |g(x) - g(y)| + |g(y)| |f(x) - f(y)| \\
+                            &\le M_f |g(x) - g(y)| + M_g |f(x) - f(y)|.
+  \end{align*}
+  \begin{align*}
+    \sup fg - \inf fg &= \sup |f(x) g(x) - f(y) g(y)| \\
+                      &\le M_f \sup |g(x) - g(y)| + M_g \sup |f(x) - f(y)| \\
+                      &\le M_f (\sup g - \inf g) + M_g (\sup f - \inf f).
+  \end{align*}
+  $f$ integrable so there exists $P_f$ st $U(f, P_f) - L(f, P_f) < \eps / (2M_g)$.
+  $g$ integrable so there exists $P_g$ st $U(g, P_g) - L(g, P_g) < \eps / (2M_f)$
 
+  Let $P = P_f \cup P_g$.
+  Then $U(f, P) - L(f, P) < \eps / (2M_g)$ and $U(g, P) - L(g, P) < \eps / (2M_f)$.
+  \begin{align*}
+    U(fg, P) - L(fg, P) &= \sum_i (\sup fg - \inf fg)(x_i - x_{i-1}) \\
+                        &\le \sum_i (M_f (\sup g - \inf g) + M_g (\sup f - \inf f))(x_i - x_{i-1}) \\
+                        &= M_f \sum_i (\sup g-\inf g)(x_i-x_{i-1})
+                         + M_g \sum_i (\sup f-\inf f))(x_i-x_{i-1}) \\
+                        &= M_f (U(g, P) - L(g, P)) + M_g (U(f, P) - L(f, P)) \\
+                        &< M_f (\eps / (2M_f)) + M_g (\eps / (2M_g)) \\
+                        &= \eps.
+  \end{align*}
 \end{solution}
 
-\question Let $\mathcal{F}$ be the set of functions $f\colon\R\to\R$ such that $f(0)=0$ and
+
+\question Let $\calF$ be the set of functions $f\colon\R\to\R$ such that $f(0)=0$ and
     $|f(x)-f(y)|\le |x-y|$ for all $x,y\in\R$.
-    Let $\{f_j\}_{j=1}^{\infty}\subset\mathcal{F}$ be a sequence of these functions.
+    Let $\{f_j\}_{j=1}^{\infty}\subset\calF$ be a sequence of these functions.
 \begin{parts}
 \part Show that $\{f_j\}$ has a subsequence that converges uniformly on $[-1,1]$.
     Is the limit function $f\colon[-1,1]\to\R$ Lipschitz?
-
 \begin{solution}
+  $\calF$ is equicontinuous since all $f$ are $1$-Lipschitz, so for any $\eps > 0$,
+  take $\delta = \eps$, then $|x-y| < \delta$ implies that
+  $|f(x)-f(y)| \le |x-y| < \delta = \eps$.
 
+  $\calF$ is pointwise bounded. let $x \in \R$. Taking $y=0$,
+  $|f(x)| \le |x|$ for all $f$ in $\calF$, so pointwise bounded.
+
+  $\calF$ is equicontinuous and pointwise bounded. Considering $f_j$ restricting the domain
+  to $[-1, 1]$, which is compact, by Arzela Ascoli, $f_j$ has a subseq $f_{j_k} \to f$
+  converging uniformly on $[-1, 1]$.
+
+  Then
+  \begin{align*}
+    |f(x) - f(y)| &\le |f(x) - f_j(x)| + |f(y) - f_j(y)| + |f_j(x) - f_j(y)| \\
+                  &\le |f(x) - f_j(x)| + |f(y) - f_j(y)| + |x-y|
+  \end{align*}
+  since $f_j$ is $1$-Lipschitz.
+  Taking $j \to \infty$ we see that $f$ is 1-Lipschitz since $f_j \to f$ uniformly.
 \end{solution}
 
 \part Show that $\{f_j\}$ has a subsequence that converges pointwise on $\R$ to a continuous
     function $f$.
-
 \begin{solution}
+  Let $f_{j1}$ be the subseq of $f_j$ converging on $[-1, 1]$. Then using the same strategy above,
+  take a subseq of $f_{j1}$, call it $f_{j1}$ converging on $[-2, 2]$.
+  Inductively subseq $f_{jn}$ converges uniformly on $[-n, n]$.
 
+  Diagonalize, constructing a new sequence (and subseq of $f_j$) by taking the $j$th sequence
+  of $f_{ji}$. This sequence is $f_{jj} = \{f_{11}, f_{22}...\}$.
+
+  $f_{jj}$ converges on uniformly on every compact interval in $\R$, since every compact
+  interval in $\R$ is inside a $[-n, n]$ interval large enough, and after the $nth$ term,
+  $f_{jj}$ is a subseq of $f_{jn}$ converging uniformly on $[-n, n]$.
+
+  $f_{jj}$ converges pointwise on $\R$
+  since every point in $\R$ is in a compact interval which $f_{jj}$ converges uniformly on
+  so it will converge pointwise there.
+
+  let $f$ be the function $f_{jj}$ converges to. then $f$ is continuous, since
+  for any $x \in \R$, $x$ is in a compact interval $f_{jj}$ converges uniformly on,
+  and the uniform limit of continuous functions is continuous, so $f$ is continuous at that pt.
+
+  $f$ is also 1-Lipschitz, for any $x, y \in \R$, take $n$ large enough so that
+  $x, y \in [-n, n]$. then uniform convergence of $f_{jj} \to f$ gives 1-Lipschitz by the same
+  argument as part a.
 \end{solution}
 
 \end{parts}
 
+
 \question Show that an equicontinuous family of pointwise bounded real-valued functions on a
     compact space $(X,d)$ is uniformly bounded.
     Also show that the assumption of compactness is needed.
-
 \begin{solution}
 
 \end{solution}
+
 
 \question Suppose $f_n\colon K\to\R$ is a sequence of continuous functions, where $(K,d)$ is a
     compact metric space.
@@ -132,47 +285,154 @@
     $x_n\to x$ we have $f_n(x_n)\to f(x)$.
     Give an example showing that compactness of $K$ is needed in order to conclude the uniform
     convergence from the hypothesis on sequences.
-
 \begin{solution}
+  $\Rightarrow$. Assume $f_j \to f$ uniformly. Let $x \in K$ and $x_n \to x$.
+  WTS: $f_n(x_n) \to f(x)$.
 
+  $|f_n(x_n) - f(x)| \le |f_n(x_n) - f_n(x)| + |f_n(x) - f(x)|$.
+
+  $|f_n(x) - f(x)| < \eps/2$ for $n \ge N_f$ by uniform convergence.
+
+  $f_n$ uniformly cont (cont on compact $K$), exists a $\delta > 0$ such that $d(x, y) < \delta$
+  implies that $|f_n(x) - f_n(y)| < \eps/2$.
+  $x_n \to x$ so there exists a $N_x$ such that $n \ge N_x$ implies that $d(x_n, x) < \delta$.
+  Then for $n \ge N_x$, we have $|f_n(x_n) - f_n(x)| <\eps/2$.
+
+  Then take $N = \max(N_f, N_x)$.\\\\
+
+  $\Leftarrow$. Assume for every $x \in K$ and every $x_n \to x$, $f_n(x_n) \to f(x)$.
+
+  \begin{claim}
+    $f$ is continuous.
+    \begin{proof}
+      Let $x_n \to x$. We want to show that $f(x_n) \to f(x)$.
+      $$|f(x_n) - f(x)| \le |f(x_n) - f_n(x_n)| + |f_n(x_n) - f(x)|.$$
+
+      Take any subsequence of $f_n$, ie $f_{k_n}$. Then consider the new sequence $x_n'$ where
+      $x_{k_n} = x_n$ and unused indices have $x_i = x$. Then $x_n' \to x$, so by hypothesis,
+      $f_n(x_n') \to f(x)$, so taking the subseq, $f_{k_n}(x_n) \to f(x)$.
+
+      At any arbitrary $x$, taking $x_n = x$ and using the hypothesis gives $f_n(x) \to f(x)$,
+      so we have pointwise convergence on $K$.
+
+      Then for every $x_n$, there exists a $N_n$ such that $n \ge N_n$ implies that
+      $f_n(x_n) - f(x_n) < \eps/2$. So take a subseq of $f_n$ and extend $x_n$ as we talked
+      about above so that $x_n$ is paired up with
+      $f_{k_n}$ where $k_n \ge N_n$. Then $|f_{k_n}(x_n) - f(x_n)| < \eps/2$ for all $n$.
+
+      By hypothesis, after taking the subsequence and extending $x_n$, $f_{k_n}(x_n) \to f(x)$
+      so there is a $N$ such that $|f_{k_n}(x_n) - f(x)| < \eps/2$.
+
+      $$|f(x_n) - f(x)| \le |f(x_n) - f_{k_n}(x_n)| + |f_{k_n}(x_n) - f(x)|
+                        < \eps/2 + \eps/2 = \eps.$$
+    \end{proof}
+  \end{claim}
+
+  Assume FSOC $f_n$ does not converge to $f$ uniformly. Then there exists a
+  $\eps_0 > 0$ such that for all $N$, there exists a $n \ge N$ such that
+  $|f(x) - f_n(x)| \ge \eps_0$ for some $x \in K$.
+
+  Then get a sequence $f_n, x_n$ such that $|f(x_n) - f_n(x_n)| \ge \eps_0$ for all $n$.
+  $K$ compact so there is a convergent subseq $x_{n_k} \to x$.
+  Now does $f_{n_k}(x_{n_k}) \to f(x)$?
+
+  $f$ is continuous so $f(x_{n_k}) \to f(x)$. But $|f(x_{n_k}) - f_{n_k}(x_{n_k})| \ge \eps_0$,
+  so $f_{n_k}(x_{n_k}) \not \to f(x)$, contradicting our hypothesis.
 \end{solution}
+
 
 \question Give an example of a sequence of continuous functions $f_j\colon[0,1)\to\R$ so that
     $f_j$ has a pointwise limit $f\colon[0,1)\to\R$ but $\lim_{x\to 1^-}f(x)$ does not exist.
-
 \begin{solution}
 
 \end{solution}
+
 
 \question Give an example of a sequence of continuous functions $f_j\colon[0,1]\to\R$ so that
     $f_j(x)$ converges to $0$ for every $x\in[0,1]$ but $\int_0^1 f_j(x)\,dx\to 1$.
-
 \begin{solution}
 
 \end{solution}
+
 
 \question Consider the sequence of functions $f_n(x)=\left(1+\frac{x}{n}\right)^n$.
 \begin{parts}
 \part Prove that $\{f_n\colon n\in\mathbb{N}\}$ is uniformly bounded on any interval $[-M,M]$.
     (Hint: use the binomial theorem.)
-
 \begin{solution}
-
+\begin{proof}
+  Let $x \in [-M, M]$.
+  \begin{align*}
+    |f_n(x)| &= \left|1+\frac{x}{n}\right|^n
+              \le \sum_{i=0}^n \binom{n}{i} \frac{|x|^i}{n^i}
+              \le \sum_{i=0}^n \frac{|x|^i}{i!}
+              \le \sum_{i=0}^n \frac{M^i}{i!}
+              \le \sum_{i=0}^\infty \frac{M^i}{i!}
+              = e^M.
+  \end{align*}
+  So $f_n$ is uniformly bounded.
+\end{proof}
 \end{solution}
 
 \part Prove that $\{f_n\colon n\in\mathbb{N}\}$ is equicontinuous on any interval $[-M,M]$.
-
 \begin{solution}
+\begin{proof}
+  Let $x, y \in [-M, M]$.
+  \begin{align*}
+    |f_n(x)-f_n(y)| &= \left| \left(1+\frac{x}{n}\right)^n-\left(1+\frac{y}{n}\right)^n\right| \\
+      &= \left| \sum_{i=0}^n \frac{x^i}{i!} - \sum_{i=0}^n \frac{y^i}{i!} \right| \\
+      &\le \sum_{i=1}^n \frac{|x^i - y^i|}{i!}.
+  \end{align*}
 
+  See that
+  $$\left|x^i - y^i\right| \le |x-y| |x^{i-1} + x^{i-2}y + ... + xy^{i-2} + y^{i-1}|
+                           \le |x-y| i M^{i-1}$$
+  so
+  \begin{align*}
+    |f_n(x)-f_n(y)| &\le \sum_{i=1}^n \frac{|x^i - y^i|}{i!} \\
+                    &\le |x-y| \sum_{i=1}^n \frac{i M^{i-1}}{i!}
+                    = |x-y| \sum_{i=0}^{n-1} \frac{M^i}{i!} \\
+                    &\le |x-y| \sum_{i=0}^\infty \frac{M^i}{i!}
+                    = |x-y| e^M
+  \end{align*}
+  independent of $n$, so take $\delta < \eps/e^M$, then $|x-y| < \delta$ implies that
+  $|f_n(x)-f_n(y)| \le |x-y|e^M < (\eps/e^M)e^M = \eps$.
+\end{proof}
 \end{solution}
 
 \part Use the preceding to prove there is a function $f$ so $f'(x)=f(x)$ and $f(0)=1$.
-
 \begin{solution}
+\begin{proof}
+  Consider $\calF = \{f_n : [-M, M] \to \R\}$. The domain of $f_n$ is compact, $\cal{F}$ is
+  equicontinuous and pointwise bounded (since uniformly bounded implies pointwise bounded).
+  Then by Arzela Ascoli, $f_n$ has a uniformly convergent subsequence $f_{n_k} \to f$.
 
+  Since all $f_n(0) = (1+0/n)^n = 1$, then $f(0) = 1$.
+
+  $f_n'(x) = \frac{d}{dx} (1+x/n)^n = (1+x/n)^{n-1}$.
+
+  \begin{align*}
+    |f_n'(x) - f_n(x)| &= \left|\left(1+\frac{x}{n}\right)^{n-1} - \left(1+\frac{x}{n}\right)^n\right| \\
+                       &= \left|1+\frac{x}{n}\right|^{n-1} \frac{|x|}{n} \\
+                       &\le  e^M M/n
+  \end{align*}
+  since
+  \begin{align*}
+    \left|1+\frac{x}{n}\right|^{n-1} \le \left(1+\frac{|x|}{n}\right)^{n-1}
+    \le \left(1+\frac{|x|}{n}\right)^{n} = f_n(|x|) \le e^M.
+  \end{align*}
+
+  Then $|f_n'(x) - f(x)| \le |f_n'(x) - f_n(x)| + |f_n(x) - f(x)|$. Both terms go to 0
+  independently of $x$
+  (take $n$ large enough so $|f_n(x) - f(x)| < \eps/2$ by uniform convergence,
+  and $n$ large enough so that $e^M M / n < \eps/2$ to bound $|f'_n(x)-f_n(x)|$)
+  so then $f_n' \to f$ uniformly.
+  Since $f_n'$ converges uniformly and $f(0)= 1$, then $f' = \lim f_n' = f$.
+\end{proof}
 \end{solution}
 
 \end{parts}
+
 
 \question Suppose $f,f_j\colon\R\to\R$ are Riemann integrable on every bounded interval in $\R$
     and define both $F_j(x)=\int_0^x f_j(t)\,dt$ and $F(x)=\int_0^x f(t)\,dt$.
@@ -181,18 +441,17 @@
 \begin{parts}
 \part If $f_j\to f$ uniformly on every compact subset of $\R$, show that $F_j(x)\to F(x)$
     uniformly on compact subsets and pointwise on $\R$.
-
 \begin{solution}
 
 \end{solution}
 
 \part If $f_j\to f$ uniformly on $\R$, can you conclude $F_j\to F$ uniformly on $\R$?
-
 \begin{solution}
 
 \end{solution}
 
 \end{parts}
+
 
 \question We call a function $s\colon\R\to\R$ a step function if there is a finite collection of
     pairwise disjoint intervals $[a_j,b_j)$ and numbers $c_j$ such that
@@ -204,14 +463,12 @@
     $s_k\colon\R\to\R$ of step functions such that $s_k\to f$ uniformly on $K$.
     (Hint: this may be intuitively more apparent if you first consider the case $K$ a closed
     bounded interval.)
-
 \begin{solution}
 
 \end{solution}
 
 \part If $f$ is the uniform limit of step functions $s_k$ on an interval $[a,b]$ then $f$ is
     Riemann integrable on $[a,b]$.
-
 \begin{solution}
 
 \end{solution}
@@ -219,12 +476,12 @@
 \part If $f\colon\R\to\R$ is continuous with $f(0)=0$ and $K$ is compact then there is a
     sequence $s_k\colon\R\to\R$ of step functions such that $S_k(x)=\int_0^x s_k(t)\,dt$
     converges uniformly to $f$ on $K$.
-
 \begin{solution}
 
 \end{solution}
 
 \end{parts}
+
 
 \question Suppose $f\colon[0,1]\times[-1,1]\to\R$ is continuous and $|f(x,y)|\le 1$ for all
     $x,y\in[0,1]\times[-1,1]$.
@@ -248,56 +505,47 @@ You also need to verify that $f(y,s_n(y))$ is Riemann integrable.)
 Prove the following
 \begin{parts}
 \part $t_n$ is continuous and both $|s_n(x)|\le 1$ and $|t_n(x)|\le 1$.
-
 \begin{solution}
 
 \end{solution}
 
 \part $\left|t_n(x)-t_n(\frac{i-1}{n})\right|\le\frac{1}{n}$ for $x\in I_{n,i}$
-
 \begin{solution}
 
 \end{solution}
 
 \part $|t_n(x)-s_n(x)|\le\frac{1}{n}$ on $[0,1]$.
-
 \begin{solution}
 
 \end{solution}
 
 \part $|t_n(x)-t_n(y)|\le |x-y|$ for all $x,y\in[0,1]$.
-
 \begin{solution}
 
 \end{solution}
 
 \part There is a uniformly convergent subsequence $t_{n_j}$ with limit a continuous function
     $t\colon[0,1]\to[-1,1]$.
-
 \begin{solution}
 
 \end{solution}
 
 \part Also $s_{n_j}\to t$ uniformly
-
 \begin{solution}
 
 \end{solution}
 
 \part $f(x,s_{n_j}(x))$ converges uniformly to $f(x,t(x))$
-
 \begin{solution}
 
 \end{solution}
 
 \part $t(x)=\int_0^x f(y,t(y))\,dy$
-
 \begin{solution}
 
 \end{solution}
 
 \part $t$ is differentiable and satisfies $\frac{dt}{dx}=f(x,t(x))$ with $t(0)=0$.
-
 \begin{solution}
 
 \end{solution}
@@ -309,50 +557,50 @@ If you are feeling ambitious you might also try to prove that if $f(x,y)$ is Lip
 then the solution is unique.
 Uniqueness is not true in general.
 
+
 \question Suppose $f$ is the uniform limit on $[a,b]$ of a sequence of polynomials $p_n$, all of
     which have degree at most $N$.
     Prove that $f$ is a polynomial of degree at most $N$.
-
 \begin{solution}
 
 \end{solution}
+
 
 \question Suppose $f$ is continuous on $[a,b]$ and $\int_a^b x^n f(x)\,dx=0$ for all
     $n=0,1,2,3,\ldots$.
     Show that $f$ is the zero function.
-
 \begin{solution}
 
 \end{solution}
+
 
 \question Use a proof of the Weierstrass theorem to show that if $f$ is continuous and $f\ge 0$
     on $[a,b]$ then there is a sequence of polynomials $p_n\to f$ uniformly on $[a,b]$ such that
     $p_n\ge 0$ on $[a,b]$ for every $n$.
-
 \begin{solution}
 
 \end{solution}
+
 
 \question Use a proof of the Weierstrass theorem to show that if $f$ is continuous on $[a,b]$
     and $f(c)=0$ for some $c\in[a,b]$ then there is a sequence of polynomials $p_n\to f$
     uniformly on $[a,b]$ such that $p_n(c)=0$ on $[a,b]$ for every $n$.
     Is the analogous result true if $f$ vanishes at $k$ different points in $[a,b]$?
-
 \begin{solution}
 
 \end{solution}
+
 
 \question Show that a continuous function on $[a,b]$ can be uniformly approximated by
     polynomials of the form $p_n(x^3)$, where each $p_n$ is a polynomial.
-
 \begin{solution}
 
 \end{solution}
+
 
 \question Suppose $f\colon[a,b]\to\R$ has continuous derivative on $[a,b]$.
     Show there is a sequence of polynomials $p_n$ so that $p_n$ converges uniformly to $f$ and
     also $p_n'$ converges uniformly to $f'$.
-
 \begin{solution}
 
 \end{solution}
